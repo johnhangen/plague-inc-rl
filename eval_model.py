@@ -83,6 +83,19 @@ def main():
     for a, c in total_actions.most_common(10):
         print(f"  {a:35s}  {c}")
 
+    # Single parseable line for autoresearch
+    mean_dead = float(np.mean([r['dead'] for r in results]) * 100)
+    mean_inf  = float(np.mean([r['infected'] for r in results]) * 100)
+    mean_ret  = float(np.mean([r['return'] for r in results]))
+    mean_days = float(np.mean([r['days'] for r in results]))
+    extinct   = outcomes['extinction']
+    cures     = outcomes['cure']
+    print(
+        f"\nAUTORESEARCH: mean_dead={mean_dead:.2f} mean_inf={mean_inf:.2f} "
+        f"mean_return={mean_ret:.2f} mean_days={mean_days:.1f} "
+        f"extinction={extinct}/{len(results)} cure={cures}/{len(results)}"
+    )
+
 
 if __name__ == "__main__":
     main()

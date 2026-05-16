@@ -18,3 +18,8 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/
+
+# Autoresearch artifacts (local, regenerable)
+results.tsv
+run.log
+eval.log
